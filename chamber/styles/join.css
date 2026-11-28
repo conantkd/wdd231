@@ -1,0 +1,201 @@
+:root {
+  --dialog-backdrop: rgba(17, 24, 39, 0.65);
+}
+
+.join-intro {
+  max-width: 65ch;
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+}
+
+.join-layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.join-panel,
+.membership-section,
+.thankyou-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 0.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.join-panel h2,
+.membership-section h2,
+.thankyou-panel h1 {
+  margin-top: 0;
+  color: var(--brand-primary);
+}
+
+.join-panel > p,
+.membership-section > p {
+  margin-top: 0;
+  color: var(--text-muted);
+}
+
+.join-panel form {
+  display: grid;
+  gap: 1rem;
+}
+
+.join-panel fieldset {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.join-panel legend {
+  padding: 0 0 0.5rem;
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+.join-panel label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.join-panel input:not([type="hidden"]):not([type="submit"]),
+.join-panel select,
+.join-panel textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--text-muted);
+  border-radius: 0.25rem;
+  background: var(--bg-surface);
+  color: var(--text-dark);
+  font: inherit;
+  font-weight: 400;
+}
+
+.join-panel textarea {
+  resize: vertical;
+}
+
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.submit-button,
+.close-dialog {
+  min-height: 44px;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--brand-primary);
+  color: var(--bg-surface);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-button:hover,
+.close-dialog:hover {
+  background: var(--brand-secondary);
+}
+
+.join-layout :focus-visible,
+dialog :focus-visible {
+  outline: 3px solid var(--brand-secondary);
+  outline-offset: 3px;
+}
+
+.membership-cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.membership-card {
+  padding: 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.35rem;
+  background: var(--bg-main);
+  animation: card-enter 1.5s ease-out both;
+}
+
+.membership-card:nth-child(2) { animation-delay: 0.2s; }
+.membership-card:nth-child(3) { animation-delay: 0.4s; }
+.membership-card:nth-child(4) { animation-delay: 0.6s; }
+
+.membership-card h3 {
+  margin: 0 0 0.25rem;
+  color: var(--brand-primary);
+}
+
+.membership-card p {
+  margin: 0 0 0.5rem;
+}
+
+.membership-card a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  color: var(--brand-primary);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+dialog {
+  width: min(90vw, 30rem);
+  max-height: min(85vh, 40rem);
+  padding: 1.5rem;
+  border: 1px solid var(--border-primary);
+  border-radius: 0.5rem;
+  background: var(--bg-surface);
+  color: var(--text-dark);
+}
+
+dialog::backdrop {
+  background: var(--dialog-backdrop);
+}
+
+dialog h2 {
+  margin-top: 0;
+  color: var(--brand-primary);
+}
+
+.thankyou-panel {
+  max-width: 45rem;
+  margin: 2rem auto;
+}
+
+.submission-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 1.5rem 0;
+}
+
+.submission-details dt {
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.submission-details dd {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+@keyframes card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 800px) {
+  .join-layout { grid-template-columns: minmax(0, 3fr) minmax(17rem, 2fr); }
+}
+

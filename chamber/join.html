@@ -38,10 +38,10 @@
     >
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/join.css">
     <script src="scripts/getdates.js" defer></script>
     <script src="scripts/menu.js" defer></script>
-    <script src="scripts/weather.js" defer></script>
-    <script src="scripts/spotlights.js" defer></script>
+    <script src="scripts/join.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -83,7 +83,110 @@
       </nav>
     </header>
     <main>
+      <h1>Join the Chamber</h1>
+      <p class="join-intro">Connect with Medellín's business community. Choose the membership that fits your organization, then complete the application.</p>
+      <div class="join-layout">
+        <section class="join-panel" aria-labelledby="application-heading">
+          <h2 id="application-heading">Membership application</h2>
+          <p>Fields marked with * are required.</p>
+          <form action="thankyou.html" method="get">
+            <fieldset>
+              <legend>Your contact details</legend>
+              <label>First name *
+                <input type="text" name="first-name" title="Applicant's first name" autocomplete="given-name" required>
+              </label>
+              <label>Last name *
+                <input type="text" name="last-name" title="Applicant's last name" autocomplete="family-name" required>
+              </label>
+              <label>Email address *
+                <input type="email" name="email" title="Applicant's email address" autocomplete="email" placeholder="name@example.com" required>
+              </label>
+              <label>Mobile phone *
+                <input type="tel" name="mobile" title="Applicant's mobile phone number" autocomplete="tel" required>
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend>Your organization</legend>
+              <label>Business or organization name *
+                <input type="text" name="organization" title="Business or organization name" autocomplete="organization" required>
+              </label>
+              <label>Organizational title (optional)
+                <input type="text" name="organization-title" title="At least seven letters, hyphens, or spaces" autocomplete="organization-title" pattern="[A-Za-z\- ]{7,}" minlength="7">
+                <span class="field-hint">At least 7 letters, spaces, or hyphens.</span>
+              </label>
+              <label>Business description (optional)
+                <textarea name="description" title="Describe your business or organization" rows="5"></textarea>
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend>Membership choice</legend>
+              <label>Membership level *
+                <select name="membership-level" title="Select a membership level" required>
+                  <option value="" selected disabled>Choose a level</option>
+                  <option value="np">NP Membership</option>
+                  <option value="bronze">Bronze Membership</option>
+                  <option value="silver">Silver Membership</option>
+                  <option value="gold">Gold Membership</option>
+                </select>
+              </label>
+            </fieldset>
+            <input type="hidden" name="timestamp" id="timestamp">
+            <input class="submit-button" type="submit" value="Send membership application">
+          </form>
+        </section>
 
+        <section class="membership-section" aria-labelledby="levels-heading">
+          <h2 id="levels-heading">Membership levels</h2>
+          <p>Explore the benefits before selecting your level.</p>
+          <div class="membership-cards">
+            <article class="membership-card">
+              <h3>NP Membership</h3>
+              <p>For nonprofit organizations. No fee.</p>
+              <a href="#np-dialog" data-dialog="np-dialog">View benefits</a>
+            </article>
+            <article class="membership-card">
+              <h3>Bronze Membership</h3>
+              <p>COP 200,000 per year. An affordable start for growing businesses.</p>
+              <a href="#bronze-dialog" data-dialog="bronze-dialog">View benefits</a>
+            </article>
+            <article class="membership-card">
+              <h3>Silver Membership</h3>
+              <p>COP 450,000 per year. More visibility and learning opportunities.</p>
+              <a href="#silver-dialog" data-dialog="silver-dialog">View benefits</a>
+            </article>
+            <article class="membership-card">
+              <h3>Gold Membership</h3>
+              <p>COP 900,000 per year. Our highest level of support and promotion.</p>
+              <a href="#gold-dialog" data-dialog="gold-dialog">View benefits</a>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <dialog id="np-dialog" aria-labelledby="np-title">
+        <h2 id="np-title">NP Membership</h2>
+        <p>Free for nonprofit organizations.</p>
+        <ul><li>Chamber directory listing</li><li>Community networking events</li><li>Access to selected nonprofit training sessions</li></ul>
+        <button type="button" class="close-dialog">Close</button>
+      </dialog>
+      <dialog id="bronze-dialog" aria-labelledby="bronze-title">
+        <h2 id="bronze-title">Bronze Membership</h2>
+        <p>COP 200,000 per year.</p>
+        <ul><li>All NP benefits</li><li>Member training workshops</li><li>Discounts on chamber events</li></ul>
+        <button type="button" class="close-dialog">Close</button>
+      </dialog>
+      <dialog id="silver-dialog" aria-labelledby="silver-title">
+        <h2 id="silver-title">Silver Membership</h2>
+        <p>COP 450,000 per year.</p>
+        <ul><li>All Bronze benefits</li><li>Priority registration for special events</li><li>Featured placement in the business directory</li></ul>
+        <button type="button" class="close-dialog">Close</button>
+      </dialog>
+      <dialog id="gold-dialog" aria-labelledby="gold-title">
+        <h2 id="gold-title">Gold Membership</h2>
+        <p>COP 900,000 per year.</p>
+        <ul><li>All Silver benefits</li><li>Home page business spotlight opportunities</li><li>Exclusive networking events and larger event discounts</li></ul>
+        <button type="button" class="close-dialog">Close</button>
+      </dialog>
     </main>
 
         <footer>
