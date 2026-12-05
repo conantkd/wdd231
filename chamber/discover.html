@@ -5,20 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta
       name="description"
-      content="Discover local businesses, community resources, and opportunities in Medellín through the Chamber of Commerce."
+      content="Discover places, culture, and attractions in Medellín through the Chamber of Commerce."
     >
     <meta name="author" content="Luis Chaves">
-    <title>WDD 231 | Luis Chaves | Medellín Chamber of Commerce | Discovery</title>
+    <title>
+      WDD 231 | Luis Chaves | Medellín Chamber of Commerce | Discover
+    </title>
 
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 
     <meta
       property="og:title"
-      content="WDD 231 | Luis Chaves | Medellín Chamber of Commerce | Discovery"
+      content="WDD 231 | Luis Chaves | Medellín Chamber of Commerce | Discover"
     >
     <meta
       property="og:description"
-      content="Discover local businesses, community resources, and opportunities in Medellín through the Chamber of Commerce."
+      content="Discover places, culture, and attractions in Medellín through the Chamber of Commerce."
     >
     <meta
       property="og:image"
@@ -26,7 +28,7 @@
     >
     <meta
       property="og:url"
-      content="https://conantkd.github.io/wdd231/chamber/discovery.html"
+      content="https://conantkd.github.io/wdd231/chamber/discover.html"
     >
     <meta property="og:type" content="website">
 
@@ -38,10 +40,10 @@
     >
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/discover.css">
     <script src="scripts/getdates.js" defer></script>
     <script src="scripts/menu.js" defer></script>
-    <script src="scripts/weather.js" defer></script>
-    <script src="scripts/spotlights.js" defer></script>
+    <script type="module" src="scripts/discover.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -73,53 +75,51 @@
         aria-label="Main navigation"
       >
         <ul>
+          <li><a href="index.html">Home</a></li>
           <li>
-            <a href="index.html">Home</a>
+            <a class="active" href="discover.html" aria-current="page"
+              >Discover</a
+            >
           </li>
-          <li><a class="active" href="discovery.html" aria-current="page">Discovery</a></li>
           <li><a href="directory.html">Directory</a></li>
           <li><a href="join.html">Join</a></li>
         </ul>
       </nav>
     </header>
-    <main>
 
+    <main>
+      <h1>Discover Medellín</h1>
+      <div id="visit-msg" class="visit-msg">
+        <p id="visit-text"></p>
+        <button id="close-visit" type="button" aria-label="Close message">
+          ✕
+        </button>
+      </div>
+      <div id="discover-grid" class="discover-grid"></div>
     </main>
 
-        <footer>
+    <footer>
       <nav class="footer-icons" aria-label="Social media links">
         <a
           href="https://github.com/conantkd/wdd231"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub repository"
-          ><img
-            src="images/github.svg"
-            alt=""
-            width="40"
-            height="40"
+          ><img src="images/github.svg" alt="" width="40" height="40"
         ></a>
         <a
           href="https://www.linkedin.com/in/luismchaves/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn profile"
-          ><img
-            src="images/linkedin.svg"
-            alt=""
-            width="40"
-            height="40"
+          ><img src="images/linkedin.svg" alt="" width="40" height="40"
         ></a>
         <a
           href="https://x.com/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="X social network"
-          ><img
-            src="images/x-social.svg"
-            alt=""
-            width="40"
-            height="40"
+          ><img src="images/x-social.svg" alt="" width="40" height="40"
         ></a>
       </nav>
       <p>Medellin Chamber of Commerce | WDD231 Project</p>
