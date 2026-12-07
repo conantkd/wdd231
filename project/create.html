@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Submit a custom classroom trivia question and feedback explanation for your students on Sabelotodo."
+    >
+    <meta name="author" content="Luis Chaves">
+    <meta
+      name="keywords"
+      content="create trivia question, teacher quiz builder, Sabelotodo educator form"
+    >
+    <meta name="theme-color" content="#1E1B4B">
+    <title>Sabelotodo | Create Classroom Question</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="canonical" href="https://conantkd.github.io/wdd231/project/create.html">
+
+    <meta property="og:title" content="Sabelotodo | Create Classroom Question">
+    <meta
+      property="og:description"
+      content="Write custom multiple-choice trivia questions with instant student feedback."
+    >
+    <meta property="og:url" content="https://conantkd.github.io/wdd231/project/create.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://conantkd.github.io/wdd231/project/images/og-sabelotodo.png">
+    <meta property="og:site_name" content="Sabelotodo">
+    <meta property="og:locale" content="en_US">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../styles/normalize.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <script src="scripts/getdates.js" defer></script>
+    <script src="scripts/menu.js" defer></script>
+    <script type="module" src="scripts/create.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Sabelotodo, Home">
+          <img src="images/favicon.svg" alt="" width="34" height="34">
+          <span>Sabelotodo</span>
+        </a>
+        <button
+          id="menu-button"
+          class="menu-button"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span class="menu-icon" aria-hidden="true">☰</span>
+        </button>
+        <nav
+          id="primary-navigation"
+          class="primary-navigation"
+          aria-label="Main navigation"
+        >
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="topics.html">Topics</a></li>
+            <li><a class="active" href="create.html" aria-current="page">Create Quiz</a></li>
+            <li><a href="index.html#how-to-play">How to Play</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <p class="eyebrow">For Educators</p>
+        <h1>Create a Classroom Trivia Question</h1>
+        <p>
+          Contribute a question tailored to your lesson plan and optionally save it to
+          this browser's playable Custom Classroom Pack.
+        </p>
+      </section>
+
+      <div class="create-layout">
+        <form
+          id="create-question-form"
+          class="quiz-form"
+          method="get"
+          action="thanks.html"
+        >
+          <fieldset>
+            <legend>Educator &amp; Class Details</legend>
+            <div class="form-grid form-grid-two">
+              <div class="form-field">
+                <label for="teacher-name">Educator Name *</label>
+                <input
+                  id="teacher-name"
+                  name="teacherName"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="e.g. Prof. Elena Morales"
+                >
+              </div>
+              <div class="form-field">
+                <label for="teacher-email">School Email *</label>
+                <input
+                  id="teacher-email"
+                  name="teacherEmail"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="teacher@school.edu"
+                >
+              </div>
+              <div class="form-field">
+                <label for="class-name">Class or Group *</label>
+                <input
+                  id="class-name"
+                  name="className"
+                  type="text"
+                  required
+                  placeholder="e.g. Period 3 Biology"
+                >
+              </div>
+              <div class="form-field">
+                <label for="grade-level">Grade Level *</label>
+                <select id="grade-level" name="gradeLevel" required>
+                  <option value="">Select grade range</option>
+                  <option value="Grades 4–6">Grades 4–6</option>
+                  <option value="Grades 7–9">Grades 7–9</option>
+                  <option value="Grades 10–12">Grades 10–12</option>
+                  <option value="University / Adult">University / Adult</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Trivia Question &amp; Choices</legend>
+            <div class="form-grid form-grid-two">
+              <div class="form-field">
+                <label for="subject">Subject *</label>
+                <select id="subject" name="subject" required>
+                  <option value="Science">Science</option>
+                  <option value="History">History</option>
+                  <option value="Geography">Geography</option>
+                  <option value="Math">Math</option>
+                  <option value="Literature">Literature</option>
+                  <option value="Technology">Technology</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="difficulty">Difficulty *</label>
+                <select id="difficulty" name="difficulty" required>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Challenge">Challenge</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="question-text">Question Prompt *</label>
+                <textarea
+                  id="question-text"
+                  name="questionText"
+                  rows="3"
+                  required
+                  placeholder="Write a clear question for your students..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-two">
+              <div class="form-field">
+                <label for="option-a">Option A *</label>
+                <input id="option-a" name="optionA" type="text" required>
+              </div>
+              <div class="form-field">
+                <label for="option-b">Option B *</label>
+                <input id="option-b" name="optionB" type="text" required>
+              </div>
+              <div class="form-field">
+                <label for="option-c">Option C *</label>
+                <input id="option-c" name="optionC" type="text" required>
+              </div>
+              <div class="form-field">
+                <label for="option-d">Option D *</label>
+                <input id="option-d" name="optionD" type="text" required>
+              </div>
+            </div>
+
+            <fieldset class="radio-fieldset">
+              <legend>Correct Answer *</legend>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="correctOption" value="1" required checked>
+                  Option A
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="correctOption" value="2">
+                  Option B
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="correctOption" value="3">
+                  Option C
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="correctOption" value="4">
+                  Option D
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-field">
+              <label for="feedback">Instant Student Feedback Explanation *</label>
+              <textarea
+                id="feedback"
+                name="feedback"
+                rows="3"
+                required
+                placeholder="Explain why the correct answer is right so students learn right away..."
+              ></textarea>
+            </div>
+          </fieldset>
+
+          <label class="checkbox-option">
+            <input type="checkbox" id="save-to-browser" checked>
+            Also add this question to my playable "Teacher Custom Questions" pack in this browser
+          </label>
+
+          <input type="hidden" id="submitted-at" name="submittedAt" value="">
+
+          <button type="submit" class="btn-primary">Submit Classroom Question</button>
+        </form>
+
+        <aside class="preview-panel" aria-label="Live question preview">
+          <p class="eyebrow">Live Preview</p>
+          <h2>Student View</h2>
+          <div class="preview-card-box">
+            <p class="eyebrow" id="preview-subject">Science · Easy</p>
+            <h3 id="preview-prompt">
+              Your classroom question preview will appear here as you type.
+            </h3>
+            <p id="preview-feedback">
+              Explain why the correct answer works so students learn during the round.
+            </p>
+          </div>
+          <p id="custom-pack-count"></p>
+          <a class="btn-secondary" href="index.html">Back to Trivia Game</a>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <nav class="footer-icons" aria-label="Social media links">
+        <a
+          href="https://github.com/conantkd/wdd231"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub repository"
+          ><img src="images/github.svg" alt="" width="40" height="40" loading="lazy"
+        ></a>
+        <a
+          href="https://www.linkedin.com/in/luismchaves/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
+          ><img src="images/linkedin.svg" alt="" width="40" height="40" loading="lazy"
+        ></a>
+        <a
+          href="https://x.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X social network"
+          ><img src="images/x-social.svg" alt="" width="40" height="40" loading="lazy"
+        ></a>
+      </nav>
+      <div class="footer-copy">
+        <p>Sabelotodo | WDD 231 Classroom Trivia Project | <a href="attributions.html">Attributions</a></p>
+        <p>© <span id="currentyear"></span> | Luis Chaves | Colombia</p>
+        <p id="lastModified"></p>
+      </div>
+    </footer>
+  </body>
+</html>

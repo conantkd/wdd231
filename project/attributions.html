@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Resource attributions and credits for trivia datasets, APIs, and images used in the Sabelotodo project."
+    >
+    <meta name="author" content="Luis Chaves">
+    <meta name="theme-color" content="#1E1B4B">
+    <title>Sabelotodo | Attributions</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="canonical" href="https://conantkd.github.io/wdd231/project/attributions.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../styles/normalize.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <script src="scripts/getdates.js" defer></script>
+    <script src="scripts/menu.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Sabelotodo, Home">
+          <img src="images/favicon.svg" alt="" width="34" height="34">
+          <span>Sabelotodo</span>
+        </a>
+        <button
+          id="menu-button"
+          class="menu-button"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span class="menu-icon" aria-hidden="true">☰</span>
+        </button>
+        <nav
+          id="primary-navigation"
+          class="primary-navigation"
+          aria-label="Main navigation"
+        >
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="topics.html">Topics</a></li>
+            <li><a href="create.html">Create Quiz</a></li>
+            <li><a href="index.html#how-to-play">How to Play</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <p class="eyebrow">Credits &amp; Licenses</p>
+        <h1>Resource Attributions</h1>
+        <p>
+          External trivia datasets, live APIs, fonts, and Wikimedia Commons photographs
+          referenced in Sabelotodo are listed below.
+        </p>
+      </section>
+
+      <section class="summary-card" aria-labelledby="data-sources-heading">
+        <h2 id="data-sources-heading">Trivia Data &amp; APIs</h2>
+        <ul>
+          <li>
+            <strong>OpenTriviaQA</strong> — Trivia question packs stored in
+            <code>scripts/trivia-data.json</code> are sourced from
+            <a
+              href="https://github.com/uberspot/OpenTriviaQA"
+              target="_blank"
+              rel="noopener noreferrer"
+              >github.com/uberspot/OpenTriviaQA</a
+            >
+            (CC BY-SA 4.0).
+          </li>
+          <li>
+            <strong>Open Trivia Database (OpenTDB)</strong> — Live trivia categories and
+            dynamic rounds are fetched from
+            <a
+              href="https://opentdb.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >opentdb.com</a
+            >
+            (CC BY-SA 4.0).
+          </li>
+        </ul>
+
+        <h2>Topic Photographs (Wikimedia Commons)</h2>
+        <ul>
+          <li>
+            <code>topic-science.webp</code> — EUMETSAT,
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Meteosat-12-fci-march-equinox-2025-noon.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Meteosat-12 March Equinox 2025</a
+            >
+            (Attribution).
+          </li>
+          <li>
+            <code>topic-tech.webp</code> — Raimond Spekking,
+            <a
+              href="https://commons.wikimedia.org/wiki/File:SEG_DVD_430_-_Printed_circuit_board-4276.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Printed circuit board</a
+            >
+            (CC BY-SA 4.0).
+          </li>
+          <li>
+            <code>topic-geography.webp</code> — Draceane,
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Machu Picchu, 2023</a
+            >
+            (CC BY-SA 4.0).
+          </li>
+          <li>
+            <code>topic-history.webp</code> — Steve Swayne,
+            <a
+              href="https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              >The Parthenon in Athens</a
+            >
+            (CC BY 2.0).
+          </li>
+          <li>
+            <code>topic-literature.webp</code> — Diliff,
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Long Room Interior, Trinity College Dublin</a
+            >
+            (CC BY-SA 4.0).
+          </li>
+          <li>
+            <code>topic-math.webp</code> — Alan Light,
+            <a
+              href="https://commons.wikimedia.org/wiki/File:ChessSet.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              >ChessSet.jpg</a
+            >
+            (CC BY-SA 3.0).
+          </li>
+          <li>
+            <code>topic-animals.webp</code> — Charles J. Sharp,
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Green sea turtle (Chelonia mydas) Moorea</a
+            >
+            (CC BY-SA 4.0).
+          </li>
+          <li>
+            <code>topic-art.webp</code> — Vincent van Gogh,
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              >The Starry Night</a
+            >
+            (Public domain).
+          </li>
+          <li>
+            <code>topic-world.webp</code> — FeaturedPics,
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Colosseo 2020</a
+            >
+            (CC BY-SA 4.0).
+          </li>
+        </ul>
+
+        <h2>Typography</h2>
+        <ul>
+          <li>
+            <strong>Nunito</strong> and <strong>Inter</strong> via
+            <a
+              href="https://fonts.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Google Fonts</a
+            >.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <nav class="footer-icons" aria-label="Social media links">
+        <a
+          href="https://github.com/conantkd/wdd231"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub repository"
+          ><img src="images/github.svg" alt="" width="40" height="40" loading="lazy"
+        ></a>
+        <a
+          href="https://www.linkedin.com/in/luismchaves/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
+          ><img src="images/linkedin.svg" alt="" width="40" height="40" loading="lazy"
+        ></a>
+        <a
+          href="https://x.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X social network"
+          ><img src="images/x-social.svg" alt="" width="40" height="40" loading="lazy"
+        ></a>
+      </nav>
+      <div class="footer-copy">
+        <p>Sabelotodo | WDD 231 Classroom Trivia Project | <a href="attributions.html">Attributions</a></p>
+        <p>© <span id="currentyear"></span> | Luis Chaves | Colombia</p>
+        <p id="lastModified"></p>
+      </div>
+    </footer>
+  </body>
+</html>

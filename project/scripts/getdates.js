@@ -1,5 +1,11 @@
-const year = document.querySelector("#currentyear");
+const yearEl = document.querySelector("#currentyear");
+const lastModifiedEl = document.querySelector("#lastModified");
 const today = new Date();
 
-year.innerHTML = `${today.getFullYear()}`;
-document.getElementById("lastModified").textContent = `Last Modification: ${document.lastModified}`;
+if (yearEl) {
+  yearEl.textContent = `${today.getFullYear()}`;
+}
+
+if (lastModifiedEl) {
+  lastModifiedEl.textContent = `Last Modification: ${document.lastModified}`;
+}

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta
       name="description"
-      content="Sabelotodo helps teachers turn classroom topics into quick trivia games with feedback and a final scoreboard."
+      content="Play Sabelotodo classroom trivia rounds with instant educational feedback, streak tracking, and a class scoreboard."
     >
     <meta name="author" content="Luis Chaves">
     <meta
@@ -13,22 +13,18 @@
       content="Sabelotodo, classroom trivia, education, quizzes, teachers, student learning"
     >
     <meta name="theme-color" content="#1E1B4B">
-    <title>Sabelotodo | Classroom Trivia</title>
+    <title>Sabelotodo | Classroom Trivia Game</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="canonical" href="https://conantkd.github.io/wdd231/project/">
 
-    <meta
-      property="og:title"
-      content="Sabelotodo | Classroom Trivia"
-    >
+    <meta property="og:title" content="Sabelotodo | Classroom Trivia Game">
     <meta
       property="og:description"
-      content="Sabelotodo helps teachers turn classroom topics into quick trivia games with feedback and a final scoreboard."
+      content="Turn classroom topics into quick trivia rounds with instant feedback and a live scoreboard."
     >
-    <meta
-      property="og:url"
-      content="https://conantkd.github.io/wdd231/project/"
-    >
+    <meta property="og:url" content="https://conantkd.github.io/wdd231/project/">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="https://conantkd.github.io/wdd231/project/images/og-sabelotodo.png">
     <meta property="og:site_name" content="Sabelotodo">
     <meta property="og:locale" content="en_US">
 
@@ -42,11 +38,13 @@
     <link rel="stylesheet" href="styles/base.css">
     <script src="scripts/getdates.js" defer></script>
     <script src="scripts/menu.js" defer></script>
+    <script type="module" src="scripts/game.js"></script>
   </head>
   <body>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="index.html" aria-label="Sabelotodo, Home">
+          <img src="images/favicon.svg" alt="" width="34" height="34">
           <span>Sabelotodo</span>
         </a>
         <button
@@ -65,9 +63,9 @@
           aria-label="Main navigation"
         >
           <ul>
-            <li>
-              <a class="active" href="#home" aria-current="page">Home</a>
-            </li>
+            <li><a class="active" href="index.html" aria-current="page">Home</a></li>
+            <li><a href="topics.html">Topics</a></li>
+            <li><a href="create.html">Create Quiz</a></li>
             <li><a href="#how-to-play">How to Play</a></li>
           </ul>
         </nav>
@@ -75,7 +73,115 @@
     </header>
 
     <main>
-      <div class="game-placeholder" id="home" aria-hidden="true"></div>
+      <section class="game-section" id="home" aria-labelledby="topic-title">
+        <div class="game-top-bar">
+          <div class="game-heading">
+            <p class="eyebrow" id="topic-subject">Topic: Science</p>
+            <h1 id="topic-title">Science &amp; Technology I</h1>
+          </div>
+          <div class="game-controls">
+            <div class="control-field">
+              <label for="player-name-input">Team / Student</label>
+              <input
+                id="player-name-input"
+                type="text"
+                maxlength="40"
+                placeholder="Classroom Team"
+              >
+            </div>
+            <div class="control-field">
+              <label for="topic-select">Classroom Pack</label>
+              <select id="topic-select"></select>
+            </div>
+            <div class="control-field">
+              <label for="api-category-select">Live API Category</label>
+              <select id="api-category-select">
+                <option value="17">Science &amp; Nature</option>
+              </select>
+            </div>
+            <div class="control-field control-field-sm">
+              <label for="api-difficulty-select">API Difficulty</label>
+              <select id="api-difficulty-select">
+                <option value="any">Any Difficulty</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Challenge</option>
+              </select>
+            </div>
+            <button type="button" class="btn-secondary" id="live-api-btn">
+              Fetch Live API
+            </button>
+            <button type="button" class="btn-accent" id="open-scoreboard-btn">
+              Scoreboard
+            </button>
+          </div>
+        </div>
+
+        <p id="api-status" class="status-banner" role="status" aria-live="polite" hidden></p>
+
+        <div class="game-layout">
+          <div class="game-main">
+            <div class="progress-row">
+              <span id="question-progress-label">Question 1 of 5</span>
+              <span class="mobile-score-pill" id="mobile-score-badge">Score: 0</span>
+            </div>
+            <div
+              id="progress-track"
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-label="Round progress"
+            >
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <article class="question-card" aria-live="polite">
+              <img
+                id="question-image"
+                src="images/topic-science.webp"
+                alt="Earth viewed from space"
+                width="400"
+                height="250"
+                loading="lazy"
+              >
+              <h2 id="question-text">Loading classroom trivia question...</h2>
+            </article>
+
+            <div class="options-grid" id="options-grid" role="group" aria-label="Answer choices"></div>
+
+            <div class="feedback-row">
+              <div id="feedback-card" class="feedback-card feedback-pending" aria-live="polite">
+                <h3 id="feedback-title">Choose an answer</h3>
+                <p id="feedback-text">
+                  Select one of the options above to see instant classroom feedback.
+                </p>
+              </div>
+              <button type="button" class="btn-primary" id="next-question-btn" disabled>
+                Next Question
+              </button>
+            </div>
+          </div>
+
+          <aside class="game-sidebar" aria-label="Live score and progress">
+            <h2 class="sr-only">Live Score and Round Progress</h2>
+            <section class="sidebar-card score-card">
+              <h3>Your Score</h3>
+              <p class="score-big" id="score-points">0 pts</p>
+              <p class="score-breakdown" id="score-breakdown">0 correct · 0 wrong</p>
+              <span class="streak-badge" id="streak-badge">Streak: 0 🔥</span>
+            </section>
+
+            <section class="sidebar-card">
+              <h3>Progress</h3>
+              <div class="progress-circles" id="progress-circles"></div>
+            </section>
+
+            <section class="sidebar-card endgame-card" id="endgame-summary"></section>
+          </aside>
+        </div>
+      </section>
 
       <section class="how-to-play" id="how-to-play">
         <div class="section-heading">
@@ -87,21 +193,57 @@
           <article class="step-card">
             <span class="step-number">01</span>
             <h3>Choose a topic</h3>
-            <p>Pick a subject your class is learning about or wants to explore.</p>
+            <p>Pick a subject pack from the Topics library or try a Live API Mix.</p>
           </article>
           <article class="step-card">
             <span class="step-number">02</span>
             <h3>Play a round</h3>
-            <p>Answer quick questions and get feedback after each one.</p>
+            <p>Answer quick 5-question rounds with instant learning feedback after each one.</p>
           </article>
           <article class="step-card">
             <span class="step-number">03</span>
             <h3>See what you know</h3>
-            <p>Check the final score and celebrate what the class has learned.</p>
+            <p>Check the final scoreboard, review missed explanations, and celebrate progress.</p>
           </article>
         </div>
       </section>
     </main>
+
+    <dialog id="scoreboard-dialog" class="app-modal" aria-labelledby="scoreboard-modal-title">
+      <div class="modal-header">
+        <h2 id="scoreboard-modal-title">Classroom Scoreboard &amp; Round Review</h2>
+        <button
+          type="button"
+          id="close-scoreboard-btn"
+          class="modal-close-btn"
+          aria-label="Close scoreboard dialog"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="scoreboard-stats" class="scoreboard-stats"></div>
+      <div class="table-scroll">
+        <table class="scoreboard-table">
+          <thead>
+            <tr>
+              <th>Team / Student</th>
+              <th>Topic</th>
+              <th>Score</th>
+              <th>Correct</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboard-body"></tbody>
+        </table>
+      </div>
+      <h3>Current Round Review</h3>
+      <ul id="round-review-list" class="round-review-list"></ul>
+      <div class="modal-actions">
+        <button type="button" id="clear-scoreboard-btn" class="btn-secondary">
+          Clear Score History
+        </button>
+      </div>
+    </dialog>
 
     <footer>
       <nav class="footer-icons" aria-label="Social media links">
@@ -110,37 +252,25 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub repository"
-          ><img
-            src="images/github.svg"
-            alt=""
-            width="40"
-            height="40"
+          ><img src="images/github.svg" alt="" width="40" height="40" loading="lazy"
         ></a>
         <a
           href="https://www.linkedin.com/in/luismchaves/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn profile"
-          ><img
-            src="images/linkedin.svg"
-            alt=""
-            width="40"
-            height="40"
+          ><img src="images/linkedin.svg" alt="" width="40" height="40" loading="lazy"
         ></a>
         <a
           href="https://x.com/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="X social network"
-          ><img
-            src="images/x-social.svg"
-            alt=""
-            width="40"
-            height="40"
+          ><img src="images/x-social.svg" alt="" width="40" height="40" loading="lazy"
         ></a>
       </nav>
       <div class="footer-copy">
-        <p>Sabelotodo | WDD 231 Classroom Trivia Project</p>
+        <p>Sabelotodo | WDD 231 Classroom Trivia Project | <a href="attributions.html">Attributions</a></p>
         <p>© <span id="currentyear"></span> | Luis Chaves | Colombia</p>
         <p id="lastModified"></p>
       </div>

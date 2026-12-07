@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Explore 15 classroom trivia packs across Science, History, Geography, Math, Literature, Technology, and General Knowledge on Sabelotodo."
+    >
+    <meta name="author" content="Luis Chaves">
+    <meta
+      name="keywords"
+      content="Sabelotodo topics, classroom quiz library, teacher trivia packs, educational games"
+    >
+    <meta name="theme-color" content="#1E1B4B">
+    <title>Sabelotodo | Trivia Topics Library</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="canonical" href="https://conantkd.github.io/wdd231/project/topics.html">
+
+    <meta property="og:title" content="Sabelotodo | Trivia Topics Library">
+    <meta
+      property="og:description"
+      content="Filter 15 ready-to-play classroom trivia packs by subject, grade level, and difficulty."
+    >
+    <meta property="og:url" content="https://conantkd.github.io/wdd231/project/topics.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://conantkd.github.io/wdd231/project/images/og-sabelotodo.png">
+    <meta property="og:site_name" content="Sabelotodo">
+    <meta property="og:locale" content="en_US">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../styles/normalize.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <script src="scripts/getdates.js" defer></script>
+    <script src="scripts/menu.js" defer></script>
+    <script type="module" src="scripts/topics.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Sabelotodo, Home">
+          <img src="images/favicon.svg" alt="" width="34" height="34">
+          <span>Sabelotodo</span>
+        </a>
+        <button
+          id="menu-button"
+          class="menu-button"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span class="menu-icon" aria-hidden="true">☰</span>
+        </button>
+        <nav
+          id="primary-navigation"
+          class="primary-navigation"
+          aria-label="Main navigation"
+        >
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a class="active" href="topics.html" aria-current="page">Topics</a></li>
+            <li><a href="create.html">Create Quiz</a></li>
+            <li><a href="index.html#how-to-play">How to Play</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <p class="eyebrow">Classroom Library</p>
+        <h1>Trivia Topics Explorer</h1>
+        <p>
+          Browse 15 ready-to-play classroom trivia packs sourced from
+          OpenTriviaQA across core subjects. Filter by difficulty,
+          preview a sample question, or launch a round immediately.
+        </p>
+      </section>
+
+      <section aria-label="Filter trivia topics">
+        <div class="filters-bar">
+          <div class="filter-field">
+            <label for="subject-filter">Subject</label>
+            <select id="subject-filter">
+              <option value="all">All Subjects</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="difficulty-filter">Difficulty</label>
+            <select id="difficulty-filter">
+              <option value="all">All Difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Challenge">Challenge</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="topic-search">Search Topics</label>
+            <input
+              id="topic-search"
+              type="search"
+              placeholder="e.g. solar, algebra, grammar..."
+            >
+          </div>
+        </div>
+        <p id="topics-count" class="results-count" aria-live="polite">
+          Loading classroom trivia packs...
+        </p>
+      </section>
+
+      <section aria-label="Trivia topic cards">
+        <div id="topics-grid" class="topics-grid"></div>
+      </section>
+    </main>
+
+    <dialog id="topic-modal" class="app-modal" aria-labelledby="topic-modal-title">
+      <div class="modal-header">
+        <span class="eyebrow">Pack Preview</span>
+        <button
+          type="button"
+          id="close-topic-modal"
+          class="modal-close-btn"
+          aria-label="Close topic preview dialog"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="topic-modal-body"></div>
+    </dialog>
+
+    <footer>
+      <nav class="footer-icons" aria-label="Social media links">
+        <a
+          href="https://github.com/conantkd/wdd231"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub repository"
+          ><img src="images/github.svg" alt="" width="40" height="40" loading="lazy"
+        ></a>
+        <a
+          href="https://www.linkedin.com/in/luismchaves/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
+          ><img src="images/linkedin.svg" alt="" width="40" height="40" loading="lazy"
+        ></a>
+        <a
+          href="https://x.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X social network"
+          ><img src="images/x-social.svg" alt="" width="40" height="40" loading="lazy"
+        ></a>
+      </nav>
+      <div class="footer-copy">
+        <p>Sabelotodo | WDD 231 Classroom Trivia Project | <a href="attributions.html">Attributions</a></p>
+        <p>© <span id="currentyear"></span> | Luis Chaves | Colombia</p>
+        <p id="lastModified"></p>
+      </div>
+    </footer>
+  </body>
+</html>
