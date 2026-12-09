@@ -50,7 +50,7 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-.sr-only {
+.reader-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -168,9 +168,9 @@ h3 {
 }
 
 /* Buttons */
-.btn-primary,
-.btn-secondary,
-.btn-accent {
+.button-main,
+.button-outline,
+.button-highlight {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -186,44 +186,44 @@ h3 {
   transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
-.btn-primary {
+.button-main {
   border: 1px solid transparent;
   background-color: var(--color-primary-indigo);
   color: var(--color-white);
 }
 
-.btn-primary:hover:not(:disabled) {
+.button-main:hover:not(:disabled) {
   background-color: var(--color-deep-indigo);
 }
 
-.btn-secondary {
+.button-outline {
   border: 1px solid var(--color-border);
   background-color: var(--color-white);
   color: var(--color-deep-indigo);
 }
 
-.btn-secondary:hover:not(:disabled) {
+.button-outline:hover:not(:disabled) {
   background-color: var(--color-pale-indigo);
 }
 
-.btn-accent {
+.button-highlight {
   border: 1px solid transparent;
   background-color: var(--color-warm-amber);
   color: var(--color-deep-indigo);
 }
 
-.btn-accent:hover:not(:disabled) {
+.button-highlight:hover:not(:disabled) {
   filter: brightness(0.95);
 }
 
-button:disabled:not(.option-btn) {
+button:disabled:not(.option-button) {
   background-color: #e2e8f0;
   color: #475569;
   border-color: var(--color-border);
   cursor: not-allowed;
 }
 
-.option-btn:disabled {
+.option-button:disabled {
   cursor: default;
 }
 
@@ -264,7 +264,7 @@ button:disabled:not(.option-btn) {
   flex: 1 1 10.5rem;
 }
 
-.control-field-sm {
+.control-field-compact {
   flex: 0 1 8.5rem;
 }
 
@@ -382,7 +382,7 @@ button:disabled:not(.option-btn) {
   margin-bottom: 1rem;
 }
 
-.option-btn {
+.option-button {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -400,7 +400,7 @@ button:disabled:not(.option-btn) {
   cursor: pointer;
 }
 
-.option-btn:hover:not(:disabled) {
+.option-button:hover:not(:disabled) {
   background-color: var(--color-pale-indigo);
 }
 
@@ -409,20 +409,20 @@ button:disabled:not(.option-btn) {
   font-weight: 800;
 }
 
-.option-btn.option-correct {
+.option-button.option-correct {
   border: 1px solid transparent;
   background-color: var(--color-success-green);
   color: var(--color-white);
 }
 
-.option-btn.option-wrong {
+.option-button.option-wrong {
   border: 1px solid transparent;
   background-color: var(--color-feedback-red);
   color: var(--color-white);
 }
 
-.option-btn.option-correct .option-letter,
-.option-btn.option-wrong .option-letter {
+.option-button.option-correct .option-letter,
+.option-button.option-wrong .option-letter {
   color: var(--color-white);
 }
 
@@ -501,7 +501,7 @@ button:disabled:not(.option-btn) {
   font-size: 0.9rem;
 }
 
-.streak-badge {
+.streak-pill {
   display: inline-block;
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
@@ -701,21 +701,21 @@ button:disabled:not(.option-btn) {
   background-color: var(--color-pale-indigo);
 }
 
-.topic-card-body {
+.topic-card-inner {
   display: flex;
   flex: 1;
   flex-direction: column;
   padding: 1rem;
 }
 
-.topic-badges {
+.topic-tags {
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 0.5rem;
 }
 
-.badge {
+.topic-tag {
   display: inline-block;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
@@ -723,22 +723,22 @@ button:disabled:not(.option-btn) {
   font-weight: 700;
 }
 
-.badge-subject {
+.tag-subject {
   background-color: var(--color-pale-indigo);
   color: var(--color-primary-indigo);
 }
 
-.badge-easy {
+.tag-easy {
   background-color: #dcfce7;
   color: #14532d;
 }
 
-.badge-medium {
+.tag-medium {
   background-color: #fef3c7;
   color: #78350f;
 }
 
-.badge-challenge {
+.tag-challenge {
   background-color: #fee2e2;
   color: #7f1d1d;
 }
@@ -884,8 +884,8 @@ button:disabled:not(.option-btn) {
   margin: 0;
 }
 
-/* Accessible Native Modals */
-dialog.app-modal {
+/* Accessible Native Dialogs */
+dialog.trivia-dialog {
   width: min(92vw, 44rem);
   max-height: 88vh;
   padding: 1.5rem;
@@ -895,11 +895,11 @@ dialog.app-modal {
   color: var(--color-deep-indigo);
 }
 
-dialog.app-modal::backdrop {
+dialog.trivia-dialog::backdrop {
   background-color: rgb(var(--color-neutral-rgb) / 0.65);
 }
 
-.modal-header {
+.dialog-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -907,11 +907,11 @@ dialog.app-modal::backdrop {
   margin-bottom: 1rem;
 }
 
-.modal-header h2 {
+.dialog-topbar h2 {
   margin: 0;
 }
 
-.modal-close-btn {
+.dialog-close-button {
   min-width: 2.75rem;
   min-height: 2.75rem;
   border: 1px solid var(--color-border);
@@ -923,7 +923,7 @@ dialog.app-modal::backdrop {
   cursor: pointer;
 }
 
-.modal-meta-grid {
+.dialog-meta-grid {
   display: grid;
   gap: 0.5rem;
   padding: 0.85rem;
@@ -944,7 +944,7 @@ dialog.app-modal::backdrop {
   margin: 0 0 0.4rem;
 }
 
-.modal-actions {
+.dialog-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;

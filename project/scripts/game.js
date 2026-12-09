@@ -45,7 +45,7 @@ const elements = {
   openScoreboardButton: document.querySelector("#open-scoreboard-btn"),
   apiStatus: document.querySelector("#api-status"),
   progressLabel: document.querySelector("#question-progress-label"),
-  mobileScoreBadge: document.querySelector("#mobile-score-badge"),
+  mobileScoreBadge: document.querySelector("#mobile-score-pill"),
   progressFill: document.querySelector("#progress-fill"),
   progressBar: document.querySelector("#progress-track"),
   questionImage: document.querySelector("#question-image"),
@@ -57,7 +57,7 @@ const elements = {
   nextQuestionButton: document.querySelector("#next-question-btn"),
   scorePoints: document.querySelector("#score-points"),
   scoreBreakdown: document.querySelector("#score-breakdown"),
-  streakBadge: document.querySelector("#streak-badge"),
+  streakBadge: document.querySelector("#streak-pill"),
   progressCircles: document.querySelector("#progress-circles"),
   endgameSummary: document.querySelector("#endgame-summary"),
   scoreboardDialog: document.querySelector("#scoreboard-dialog"),
@@ -161,7 +161,7 @@ function renderQuestion() {
       return `
         <button
           type="button"
-          class="option-btn ${extraClass}"
+          class="option-button ${extraClass}"
           data-index="${index}"
           ${answeredRecord !== null ? "disabled" : ""}
         >
@@ -237,8 +237,8 @@ function renderEndgameCard() {
       <h3>End of game</h3>
       <p class="endgame-note">Finish all ${totalQuestions} questions to post your score to the class scoreboard.</p>
       <div class="endgame-actions">
-        <button type="button" class="btn-secondary" id="restart-round-btn">Play Again</button>
-        <a class="btn-primary" href="topics.html">Choose Topic</a>
+        <button type="button" class="button-outline" id="restart-round-btn">Play Again</button>
+        <a class="button-main" href="topics.html">Choose Topic</a>
       </div>
     `;
   } else {
@@ -248,9 +248,9 @@ function renderEndgameCard() {
       <p class="final-score-big">${state.score} / ${maxPoints}</p>
       <p class="endgame-note">${state.correctCount} of ${totalQuestions} correct (${accuracy}%) · Best round streak: ${state.bestRoundStreak}</p>
       <div class="endgame-actions">
-        <button type="button" class="btn-secondary" id="restart-round-btn">Play Again</button>
-        <a class="btn-primary" href="topics.html">Choose Topic</a>
-        <button type="button" class="btn-accent" id="review-scoreboard-btn">View Scoreboard</button>
+        <button type="button" class="button-outline" id="restart-round-btn">Play Again</button>
+        <a class="button-main" href="topics.html">Choose Topic</a>
+        <button type="button" class="button-highlight" id="review-scoreboard-btn">View Scoreboard</button>
       </div>
     `;
 
@@ -267,7 +267,7 @@ function renderEndgameCard() {
 }
 
 function handleOptionClick(event) {
-  const button = event.target.closest(".option-btn");
+  const button = event.target.closest(".option-button");
   if (!button || state.isRoundComplete) return;
   if (state.answered[state.currentIndex] !== null) return;
 

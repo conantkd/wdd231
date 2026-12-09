@@ -24,7 +24,7 @@
     >
     <meta property="og:url" content="https://conantkd.github.io/wdd231/project/topics.html">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://conantkd.github.io/wdd231/project/images/og-sabelotodo.png">
+    <meta property="og:image" content="https://conantkd.github.io/wdd231/project/images/og-sabelotodo.jpg">
     <meta property="og:site_name" content="Sabelotodo">
     <meta property="og:locale" content="en_US">
 
@@ -119,19 +119,19 @@
       </section>
     </main>
 
-    <dialog id="topic-modal" class="app-modal" aria-labelledby="topic-modal-title">
-      <div class="modal-header">
+    <dialog id="topic-dialog" class="trivia-dialog" aria-labelledby="topic-dialog-heading">
+      <div class="dialog-topbar">
         <span class="eyebrow">Pack Preview</span>
         <button
           type="button"
-          id="close-topic-modal"
-          class="modal-close-btn"
+          id="close-topic-dialog"
+          class="dialog-close-button"
           aria-label="Close topic preview dialog"
         >
           ✕
         </button>
       </div>
-      <div id="topic-modal-body"></div>
+      <div id="topic-dialog-panel"></div>
     </dialog>
 
     <footer>

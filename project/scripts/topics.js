@@ -7,9 +7,9 @@ const elements = {
   difficultyFilter: document.querySelector("#difficulty-filter"),
   searchInput: document.querySelector("#topic-search"),
   resultsCount: document.querySelector("#topics-count"),
-  modal: document.querySelector("#topic-modal"),
-  modalContent: document.querySelector("#topic-modal-body"),
-  modalCloseBtn: document.querySelector("#close-topic-modal")
+  modal: document.querySelector("#topic-dialog"),
+  modalContent: document.querySelector("#topic-dialog-panel"),
+  modalCloseBtn: document.querySelector("#close-topic-dialog")
 };
 
 let allTopics = [];
@@ -65,10 +65,10 @@ function renderTopics(topics) {
           height="250"
           loading="lazy"
         >
-        <div class="topic-card-body">
-          <div class="topic-badges">
-            <span class="badge badge-subject">${escapeHtml(topic.subject)}</span>
-            <span class="badge badge-difficulty badge-${escapeHtml(
+        <div class="topic-card-inner">
+          <div class="topic-tags">
+            <span class="topic-tag tag-subject">${escapeHtml(topic.subject)}</span>
+            <span class="topic-tag tag-difficulty tag-${escapeHtml(
               topic.difficulty.toLowerCase()
             )}">${escapeHtml(topic.difficulty)}</span>
           </div>
@@ -80,10 +80,10 @@ function renderTopics(topics) {
             <li><strong>Est. Time:</strong> ${topic.estimatedMinutes} min</li>
           </ul>
           <div class="topic-actions">
-            <button type="button" class="btn-secondary preview-btn" data-id="${escapeHtml(topic.id)}">
+            <button type="button" class="button-outline preview-button" data-id="${escapeHtml(topic.id)}">
               Preview
             </button>
-            <button type="button" class="btn-primary play-btn" data-id="${escapeHtml(topic.id)}">
+            <button type="button" class="button-main play-button" data-id="${escapeHtml(topic.id)}">
               Play Topic
             </button>
           </div>
@@ -102,9 +102,9 @@ function openTopicModal(topicId) {
 
   elements.modalContent.innerHTML = `
     <p class="eyebrow">${escapeHtml(topic.subject)} · ${escapeHtml(topic.difficulty)}</p>
-    <h2 id="topic-modal-title">${escapeHtml(topic.title)}</h2>
+    <h2 id="topic-dialog-heading">${escapeHtml(topic.title)}</h2>
     <p>${escapeHtml(topic.description)}</p>
-    <div class="modal-meta-grid">
+    <div class="dialog-meta-grid">
       <div><strong>Target Level:</strong> ${escapeHtml(topic.gradeLevel)}</div>
       <div><strong>Round Length:</strong> ${topic.questions.length} questions</div>
       <div><strong>Estimated Time:</strong> ${topic.estimatedMinutes} minutes</div>
@@ -121,8 +121,8 @@ function openTopicModal(topicId) {
     `
         : ""
     }
-    <div class="modal-actions">
-      <button type="button" class="btn-primary modal-play-btn" data-id="${escapeHtml(topic.id)}">
+    <div class="dialog-actions">
+      <button type="button" class="button-main dialog-play-button" data-id="${escapeHtml(topic.id)}">
         Start Playing This Topic
       </button>
     </div>
@@ -156,20 +156,20 @@ async function initTopicsPage() {
   elements.searchInput?.addEventListener("input", updateFilteredView);
 
   elements.topicsGrid?.addEventListener("click", (event) => {
-    const previewBtn = event.target.closest(".preview-btn");
+    const previewBtn = event.target.closest(".preview-button");
     if (previewBtn) {
       openTopicModal(previewBtn.dataset.id);
       return;
     }
 
-    const playBtn = event.target.closest(".play-btn");
+    const playBtn = event.target.closest(".play-button");
     if (playBtn) {
       launchTopic(playBtn.dataset.id);
     }
   });
 
   elements.modalContent?.addEventListener("click", (event) => {
-    const modalPlayBtn = event.target.closest(".modal-play-btn");
+    const modalPlayBtn = event.target.closest(".dialog-play-button");
     if (modalPlayBtn) {
       launchTopic(modalPlayBtn.dataset.id);
     }

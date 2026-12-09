@@ -24,7 +24,7 @@
     >
     <meta property="og:url" content="https://conantkd.github.io/wdd231/project/">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://conantkd.github.io/wdd231/project/images/og-sabelotodo.png">
+    <meta property="og:image" content="https://conantkd.github.io/wdd231/project/images/og-sabelotodo.jpg">
     <meta property="og:site_name" content="Sabelotodo">
     <meta property="og:locale" content="en_US">
 
@@ -99,7 +99,7 @@
                 <option value="17">Science &amp; Nature</option>
               </select>
             </div>
-            <div class="control-field control-field-sm">
+            <div class="control-field control-field-compact">
               <label for="api-difficulty-select">API Difficulty</label>
               <select id="api-difficulty-select">
                 <option value="any">Any Difficulty</option>
@@ -108,10 +108,10 @@
                 <option value="hard">Challenge</option>
               </select>
             </div>
-            <button type="button" class="btn-secondary" id="live-api-btn">
+            <button type="button" class="button-outline" id="live-api-btn">
               Fetch Live API
             </button>
-            <button type="button" class="btn-accent" id="open-scoreboard-btn">
+            <button type="button" class="button-highlight" id="open-scoreboard-btn">
               Scoreboard
             </button>
           </div>
@@ -123,7 +123,7 @@
           <div class="game-main">
             <div class="progress-row">
               <span id="question-progress-label">Question 1 of 5</span>
-              <span class="mobile-score-pill" id="mobile-score-badge">Score: 0</span>
+              <span class="mobile-score-pill" id="mobile-score-pill">Score: 0</span>
             </div>
             <div
               id="progress-track"
@@ -158,19 +158,19 @@
                   Select one of the options above to see instant classroom feedback.
                 </p>
               </div>
-              <button type="button" class="btn-primary" id="next-question-btn" disabled>
+              <button type="button" class="button-main" id="next-question-btn" disabled>
                 Next Question
               </button>
             </div>
           </div>
 
           <aside class="game-sidebar" aria-label="Live score and progress">
-            <h2 class="sr-only">Live Score and Round Progress</h2>
+            <h2 class="reader-only">Live Score and Round Progress</h2>
             <section class="sidebar-card score-card">
               <h3>Your Score</h3>
               <p class="score-big" id="score-points">0 pts</p>
               <p class="score-breakdown" id="score-breakdown">0 correct · 0 wrong</p>
-              <span class="streak-badge" id="streak-badge">Streak: 0 🔥</span>
+              <span class="streak-pill" id="streak-pill">Streak: 0 🔥</span>
             </section>
 
             <section class="sidebar-card">
@@ -209,13 +209,13 @@
       </section>
     </main>
 
-    <dialog id="scoreboard-dialog" class="app-modal" aria-labelledby="scoreboard-modal-title">
-      <div class="modal-header">
-        <h2 id="scoreboard-modal-title">Classroom Scoreboard &amp; Round Review</h2>
+    <dialog id="scoreboard-dialog" class="trivia-dialog" aria-labelledby="scoreboard-dialog-heading">
+      <div class="dialog-topbar">
+        <h2 id="scoreboard-dialog-heading">Classroom Scoreboard &amp; Round Review</h2>
         <button
           type="button"
           id="close-scoreboard-btn"
-          class="modal-close-btn"
+          class="dialog-close-button"
           aria-label="Close scoreboard dialog"
         >
           ✕
@@ -238,8 +238,8 @@
       </div>
       <h3>Current Round Review</h3>
       <ul id="round-review-list" class="round-review-list"></ul>
-      <div class="modal-actions">
-        <button type="button" id="clear-scoreboard-btn" class="btn-secondary">
+      <div class="dialog-actions">
+        <button type="button" id="clear-scoreboard-btn" class="button-outline">
           Clear Score History
         </button>
       </div>
